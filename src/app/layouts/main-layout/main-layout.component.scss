@@ -1,0 +1,224 @@
+// Pas besoin de @apply, on utilise les classes Tailwind directement dans le HTML
+
+// Animation pour les notifications
+.notification-badge {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: .5;
+  }
+}
+
+// Cartes éco-friendly (optionnel, mais mieux d'utiliser les classes Tailwind)
+.eco-card {
+  background-color: white;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  border: 1px solid #dcfce7;
+  transition: box-shadow 0.2s;
+}
+
+.eco-card:hover {
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+
+// Badges pour types de livraison
+.badge-delivery {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  border-radius: 9999px;
+  font-weight: 500;
+}
+
+.badge-delivery.post-canada {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.badge-delivery.hand-delivery {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+// Scrollbar personnalisée
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: #f3f4f6;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #9ca3af;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #6b7280;
+}
+
+:host {
+  display: block;
+}
+
+/* Scrollbar personnalisée pour la sidebar */
+aside nav::-webkit-scrollbar {
+  width: 4px;
+}
+
+aside nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+aside nav::-webkit-scrollbar-thumb {
+  background: #4b5563;
+  border-radius: 2px;
+}
+
+aside nav::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+}
+
+/* Animation pour le dropdown */
+[class*="shadow-xl"] {
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Badge notifications */
+.badge-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Hover effects pour les liens de navigation */
+a[routerLinkActive] {
+  position: relative;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 60%;
+    background-color: #10b981;
+    border-radius: 0 3px 3px 0;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  
+  &.bg-gray-800::after {
+    opacity: 1;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  aside {
+    width: 70px;
+    
+    .flex.items-center.space-x-3 > div:last-child,
+    h3,
+    span:not(.mr-3):not(.ml-auto) {
+      display: none;
+    }
+    
+    .ml-auto {
+      margin-left: 0 !important;
+    }
+    
+    nav a {
+      justify-content: center;
+      padding: 10px;
+      
+      span.mr-3 {
+        margin-right: 0;
+        font-size: 1.2rem;
+      }
+    }
+    
+    .p-4.border-t .ml-3 {
+      margin-left: 0;
+    }
+    
+    .p-4.border-t p {
+      display: none;
+    }
+  }
+  
+  main header .flex.items-center.space-x-4 > div:first-child input {
+    width: 180px;
+  }
+  
+  .hidden.md\\:block {
+    display: none;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .bg-gray-50 {
+    background-color: #111827;
+  }
+  
+  .bg-white {
+    background-color: #1f2937;
+  }
+  
+  .text-gray-800 {
+    color: #f9fafb;
+  }
+  
+  .text-gray-600 {
+    color: #d1d5db;
+  }
+  
+  .border-gray-200 {
+    border-color: #374151;
+  }
+  
+  .border-gray-300 {
+    border-color: #4b5563;
+  }
+  
+  input {
+    background-color: #374151;
+    color: #f9fafb;
+    border-color: #4b5563;
+    
+    &::placeholder {
+      color: #9ca3af;
+    }
+  }
+}
